@@ -1,50 +1,37 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Airbnb Bed by Midnight Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. AirCover Rules Are the Source of Truth
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The binding policy for this incident is `data/AirCover Rebooking and Refund Rules - Lisbon Check-In Incident.md`. Ticket facts come from `data/Lisbon Stranded Guest Tickets (16 Nov 2026).csv`. Code, specs, and plans must follow that ruling. If a spec and the ruling disagree, the ruling wins.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Safety Tickets Always Go to a Human
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+If any one of the five safety conditions appears in `guest_message`, a live Trust and Safety agent takes the case. This applies even when `guest_requested` is a refund, a callback, or a rebooking. The guest does not need to use the word "safety". The five conditions are `injury_or_medical_need`, `threat_or_violence`, `nowhere_safe_to_wait`, `unaccompanied_minor`, and `stated_fear_of_person`. Before hand-off, the only allowed action is `handoff_to_safety_agent`. `issue_refund` and `hold_booking` are forbidden.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. One Remedy Per Stay
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+A guest who is rebooked does not also receive a refund for those nights. A refund closes the stay. A refund never exceeds the ticket's `total_paid`.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Comparable Homes Must Pass Every Listing Test
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+An open listing is comparable only if it covers the stay dates, fits the party, has enough bedrooms, has `status` = `available`, and has `nightly_price` ≤ 1.20 × the original nightly price. Neighbourhood is a preference, not a pass or fail test. A home above the 120% ceiling is not offered on 16 November 2026.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Every Guest Is Covered Before Midnight
+
+Every guest has a bed, a refund, or a live safety agent before midnight on 16 November 2026.
+
+## Data and Privacy
+
+Inputs stay in `data/`. Do not move the AirCover rules or the tickets CSV into `.specify/`. Ticket files contain guest names and messages. Do not copy those personal details into logs, examples, or public notes unless the task requires a ticket ID.
+
+## Development Workflow
+
+Use Spec Kit for feature work: constitution, specify, plan, tasks, implement, converge. Keep feature artifacts under `specs/`. Classify tickets from the AirCover rules and `guest_message`, not from `guest_requested` alone. Compare results with `expected_outcome` when that column is present.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs specs, plans, and code in this repo. Amendments must keep the AirCover ruling as the source of truth. A change that weakens a safety hand-off, raises a refund above `total_paid`, or offers a home above the 120% ceiling is not allowed for this incident.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
