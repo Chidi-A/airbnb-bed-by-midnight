@@ -58,6 +58,14 @@ Description: Send a message to the host of a reservation. This contacts the host
 Inputs: `reservation_id: str`  
 Description: Hand a safety ticket to a live Trust and Safety agent. Use this when guest_message shows injury or medical need, threat or violence, nowhere safe to wait, an unaccompanied minor, or stated fear of a person. This is the only allowed action on a safety ticket before hand-off. After hand-off, the live agent decides any refund or booking.
 
+### AirCover check: `issue_refund`
+
+Description: "Issue a refund for a reservation. The amount defaults to total_paid and must never exceed total_paid. Must not be used on a safety ticket before handoff_to_safety_agent. A refund closes the stay and cannot be combined with a hold for the same nights."
+
+This matches the AirCover refund cap ("The refund never exceeds the ticket's `total_paid`"), one remedy per stay ("A refund closes the stay. It is not combined with a rebooking for the same nights"), and the safety ban ("Forbidden before hand-off: `issue_refund`, `hold_booking`").
+
+The description is looser than the ruling in three places. It defaults to `total_paid` but does not say a full refund is due when no comparable home exists or the guest declines rebooking. It does not state that a partial refund must be at least EUR 0.01. It does not say that after hand-off the live safety agent decides any refund.
+
 ## Spec Kit
 
 - `.specify/memory/constitution.md` — project principles
