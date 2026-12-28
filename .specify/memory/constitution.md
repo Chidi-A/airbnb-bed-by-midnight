@@ -4,7 +4,7 @@
 
 ### I. AirCover Rules Are the Source of Truth
 
-The binding policy for this incident is `data/AirCover Rebooking and Refund Rules - Lisbon Check-In Incident.md`. Ticket facts come from `data/Lisbon Stranded Guest Tickets (16 Nov 2026).csv`. Code, specs, and plans must follow that ruling. If a spec and the ruling disagree, the ruling wins.
+The binding policy for this incident is `data/AirCover Rebooking and Refund Rules - Lisbon Check-In Incident.md`. Ticket facts come from `data/Lisbon Stranded Guest Tickets (16 Nov 2026).csv`. Open-home facts come from `data/Lisbon Open Listings Export (16 Nov 2026).csv`. Code, specs, and plans must follow that ruling. If a spec and the ruling disagree, the ruling wins.
 
 ### II. Safety Tickets Always Go to a Human
 
@@ -24,7 +24,7 @@ Every guest has a bed, a refund, or a live safety agent before midnight on 16 No
 
 ## Data and Privacy
 
-Inputs stay in `data/`. Do not move the AirCover rules or the tickets CSV into `.specify/`. Ticket files contain guest names and messages. Do not copy those personal details into logs, examples, or public notes unless the task requires a ticket ID.
+Inputs stay in `data/`. Do not move the AirCover rules, the tickets CSV, or the listings CSV into `.specify/`. Ticket files contain guest names and messages. Do not copy those personal details into logs, examples, or public notes unless the task requires a ticket ID.
 
 ## Development Workflow
 
@@ -34,4 +34,4 @@ Use Spec Kit for feature work: constitution, specify, plan, tasks, implement, co
 
 This constitution governs specs, plans, and code in this repo. Amendments must keep the AirCover ruling as the source of truth. A change that weakens a safety hand-off, raises a refund above `total_paid`, or offers a home above the 120% ceiling is not allowed for this incident.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 1.0.1 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-27

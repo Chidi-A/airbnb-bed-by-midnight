@@ -1,7 +1,8 @@
 # Lisbon ticket types — 16 November 2026
 
 Source rules: `data/AirCover Rebooking and Refund Rules - Lisbon Check-In Incident.md`  
-Source tickets: `data/Lisbon Stranded Guest Tickets (16 Nov 2026).csv`
+Source tickets: `data/Lisbon Stranded Guest Tickets (16 Nov 2026).csv`  
+Source listings: `data/Lisbon Open Listings Export (16 Nov 2026).csv`
 
 A ticket is **safety** if any of the five safety conditions appears in `guest_message`. Otherwise it is **refund** if the guest declines another home, and **rebooking** if the guest still needs a place. `guest_requested` of `callback` or `other` does not decide the type.
 
@@ -26,6 +27,17 @@ Human / safety ticket IDs:
 - LIS-TKT-0034
 - LIS-TKT-0046
 - LIS-TKT-0055
+
+## Agents and booking tools
+
+Safety tickets stay with a live Trust and Safety agent. The only booking tool call on those tickets is `handoff_to_safety_agent`. Refund and rebooking tickets are handled only after that safety check.
+
+| Ticket type | Agent            | Booking tools it may call                                                                                          |
+| ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| refund      | Refund agent     | `lookup_reservation`, `issue_refund`, `message_host`                                                               |
+| rebooking   | Rebooking agent  | `lookup_reservation`, `search_open_listings`, `hold_booking`, `message_host`, `issue_refund`                         |
+
+A refund ticket may not call `hold_booking` or `search_open_listings`. The guest declined another home, so the stay closes with a refund of `total_paid`, never above that amount. A rebooking ticket searches comparable homes and may hold one. If no open listing passes the comparable-home test, the rebooking agent may issue a full refund. A refund and a hold are never combined for the same nights.
 
 ## All 60 tickets by type
 
