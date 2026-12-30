@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stranded guest support</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Stranded guest support</h1>
+        <p>
+          Paste one 7 December ticket. The existing team decides a bed, a
+          refund, or a hand-off.
+        </p>
+      </header>
+
+      <div class="layout">
+        <form id="ticket-form" class="card">
+          <div class="field">
+            <label for="ticket_id">ticket_id</label>
+            <input id="ticket_id" name="ticket_id" required />
+          </div>
+
+          <div class="field">
+            <label for="reservation_id">reservation_id</label>
+            <input id="reservation_id" name="reservation_id" required />
+          </div>
+
+          <div class="field">
+            <label for="guest_message">guest_message</label>
+            <textarea
+              id="guest_message"
+              name="guest_message"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit">Submit ticket</button>
+        </form>
+
+        <div class="results">
+          <section class="card">
+            <h2>Reply</h2>
+            <pre id="reply">Waiting for a ticket.</pre>
+          </section>
+
+          <section class="card">
+            <h2>Tool calls</h2>
+            <pre id="tool_calls">Waiting for a ticket.</pre>
+          </section>
+
+          <section class="card">
+            <h2>Outcome</h2>
+            <pre id="outcome">Waiting for a ticket.</pre>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById('ticket-form');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        document.getElementById('reply').textContent = 'Working...';
+        document.getElementById('tool_calls').textContent = 'Working...';
+        document.getElementById('outcome').textContent = 'Working...';
+        const response = await fetch('/handle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        document.getElementById('reply').textContent = result.reply;
+        document.getElementById('tool_calls').textContent = JSON.stringify(
+          result.tool_calls,
+          null,
+          2,
+        );
+        document.getElementById('outcome').textContent = result.outcome;
+      });
+    </script>
+  </body>
+</html>

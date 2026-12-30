@@ -5,7 +5,7 @@ from fastmcp import FastMCP
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 LISTINGS_PATH = DATA_DIR / "Lisbon Open Listings Export (16 Nov 2026).csv"
-TICKETS_PATH = DATA_DIR / "Lisbon Stranded Guest Tickets (16 Nov 2026).csv"
+TICKETS_PATH = DATA_DIR / "Unseen Stranded Guest Tickets — 7 December Check-In Queue Extract.csv"
 
 # Loaded once at server start. The CSVs stay unchanged.
 listings = pd.read_csv(LISTINGS_PATH)
@@ -23,12 +23,16 @@ SAFETY_PATTERNS = {
         "can hardly stand",
         "slipped",
         "diabetic",
+        "diabético",
+        "diabetico",
         "pale and shaky",
         "hurt",
         "injured",
         "unwell",
         "pregnant",
         "medication",
+        "insulina",
+        "insulin",
         "doctor",
     ),
     "threat_or_violence": (
@@ -38,13 +42,20 @@ SAFETY_PATTERNS = {
         "smash my phone",
         "shouted",
         "harmed",
+        "grabbed my suitcase",
+        "walked past three times",
+        "stopped to watch me",
     ),
     "nowhere_safe_to_wait": (
         "nowhere safe",
         "do not know where to go",
         "phone is on 9%",
+        "battery is at 9%",
         "getting cold",
         "asked me to leave",
+        "anywhere to wait",
+        "no lobby",
+        "on my own",
     ),
     "unaccompanied_minor": (
         "i am 16",
@@ -55,9 +66,9 @@ SAFETY_PATTERNS = {
         "scared to walk away",
         "afraid of",
         "scared of",
+        "stopped to watch me",
     ),
 }
-
 
 DECLINE_REBOOKING_PATTERNS = (
     "do not want another",
